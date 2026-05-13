@@ -71,6 +71,43 @@
         width: 100%;
         border-radius: 6px;
       }
+
+      .pdf-embed {
+        width: 100%;
+        height: 520px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+      }
+
+      .pdf-embed-tall {
+        height: 700px;
+      }
+
+      .bev-grid img {
+        width: 100%;
+        height: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+      }
+
+      .video-grid video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #000;
+        border-radius: 6px;
+      }
+
+      .video-cell {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+      }
     </style>
   </head>
   <body>
@@ -79,7 +116,9 @@
       class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm"
     >
       <div class="container">
-        <a class="navbar-brand" href="#">Paper Supplementary</a>
+        <a class="navbar-brand" href="#"
+          >Flow Matching for Autonomous Driving</a
+        >
         <button
           class="navbar-toggler"
           type="button"
@@ -148,9 +187,45 @@
           <small>
             <sup>&dagger;</sup>Università degli Studi di Parma<br />
             <sup>&Dagger;</sup>Alma Mater Studiorum - Università di Bologna<br />
-            <sup>&sect;</sup>VisLab (an Ambarella Inc. company)
+            <sup>&sect;</sup>VisLab (an Ambarella Inc. company)<br />
+            <strong>
+              To appear at the IEEE International Conference on Intelligent
+              Transportation Systems (ITSC), September 2026, Napoli, Italy
+              <img
+                src="assets/itsc_2026.png"
+                alt="IEEE ITSC 2026 Logo"
+                style="height: 28px; margin-left: 8px; vertical-align: middle"
+              />
+            </strong>
           </small>
         </p>
+
+        <div
+          class="mt-4 d-flex justify-content-center align-items-center gap-4 flex-wrap"
+        >
+          <img
+            src="assets/UNIPR_CENTRATO_2RIGHE_POS_CMYK.png"
+            alt="Università di Parma Logo"
+            class="grayscale-logo"
+          />
+          <img
+            src="assets/vislab_logo.png"
+            alt="VisLab Logo"
+            class="grayscale-logo"
+            style="height: 40px"
+          />
+          <img
+            src="assets/amba_logo_2.png"
+            alt="Ambarella Logo"
+            class="grayscale-logo"
+            style="height: 50px"
+          />
+          <img
+            src="assets/cropped-itss.png"
+            alt="IEEE ITSS Logo"
+            class="grayscale-logo"
+          />
+        </div>
       </div>
     </header>
 
@@ -191,11 +266,17 @@
           closed-loop behavior.
         </p>
         <figure class="text-center my-4">
-          <div class="image-placeholder">
-            [Placeholder image — teaser / method overview]
-          </div>
+          <embed
+            src="assets/Diffusion UNet long.drawio.pdf"
+            type="application/pdf"
+            class="pdf-embed pdf-embed-tall"
+          />
           <figcaption class="mt-2 text-muted">
-            <strong>Figure:</strong> Placeholder for teaser figure.
+            <strong>Figure 1:</strong> Overview of the BEV-conditioned
+            flow-matching architecture. The BEV raster is encoded once by a CNN,
+            and the resulting embedding is injected via cross-attention into a
+            lightweight U-Net that iteratively refines the control trajectory
+            through ODE integration.
           </figcaption>
         </figure>
       </div>
@@ -206,14 +287,6 @@
       <div class="container">
         <h2 class="section-title">Introduction</h2>
         <p class="text-muted"><em>Coming soon.</em></p>
-        <figure class="text-center my-4">
-          <div class="image-placeholder">
-            [Placeholder image — introduction figure]
-          </div>
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure:</strong> Placeholder.
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -231,11 +304,29 @@
         <h2 class="section-title">Simulation Environment</h2>
         <p class="text-muted"><em>Coming soon.</em></p>
         <figure class="text-center my-4">
-          <div class="image-placeholder">
-            [Placeholder image — Parma scenarios overview]
-          </div>
+          <img
+            src="assets/MAP.png"
+            alt="Satellite view of Parma with scenario crops"
+            style="max-width: 100%; height: auto; border-radius: 6px"
+          />
           <figcaption class="mt-2 text-muted">
-            <strong>Figure:</strong> Placeholder for satellite/scenarios figure.
+            <strong>Figure 2:</strong> Satellite view of Parma with scenario
+            crop regions. Red areas denote in-distribution training scenarios
+            (urban streets, roundabouts, intersections), while blue areas denote
+            out-of-distribution evaluation scenarios (highway segments and
+            held-out urban configurations).
+          </figcaption>
+        </figure>
+        <figure class="text-center my-4">
+          <img
+            src="assets/lexus.png"
+            alt="Lexus RX 350h test vehicle"
+            style="max-width: 80%; height: auto; border-radius: 6px"
+          />
+          <figcaption class="mt-2 text-muted">
+            <strong>Figure 3:</strong> Lexus RX 350h, the autonomous vehicle
+            used for real-world testing. The vehicle is equipped with a variety
+            of sensors, including cameras, radars, and GPS.
           </figcaption>
         </figure>
       </div>
@@ -246,24 +337,57 @@
       <div class="container">
         <h2 class="section-title">Dataset</h2>
         <p class="text-muted"><em>Coming soon.</em></p>
-        <div class="row g-4">
+
+        <figure class="text-center my-4">
+          <div class="row g-3 bev-grid">
+            <div class="col-6 col-md-3">
+              <img src="assets/obs.png" alt="BEV obstacles channel" />
+              <div class="text-muted small mt-1">(a) Obstacles</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <img src="assets/path.png" alt="BEV drivable area channel" />
+              <div class="text-muted small mt-1">(b) Drivable area</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <img src="assets/nav.png" alt="BEV ego route channel" />
+              <div class="text-muted small mt-1">(c) Ego route</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <img src="assets/stop.png" alt="BEV regulations channel" />
+              <div class="text-muted small mt-1">(d) Regulations</div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-muted">
+            <strong>Figure 4:</strong> Visualization of the four BEV channels:
+            (a) obstacles, (b) drivable area, (c) ego route, and (d)
+            regulations.
+          </figcaption>
+        </figure>
+
+        <div class="row g-4 my-4">
           <div class="col-12 col-md-6">
             <figure class="text-center">
-              <div class="image-placeholder">
-                [Placeholder image — BEV channels]
-              </div>
+              <embed
+                src="assets/dataset_histograms.pdf"
+                type="application/pdf"
+                class="pdf-embed"
+              />
               <figcaption class="mt-2 text-muted">
-                <strong>Figure:</strong> Placeholder.
+                <strong>Figure 5:</strong> Distribution of ego-agent
+                acceleration, curvature, and speed in the training set.
               </figcaption>
             </figure>
           </div>
           <div class="col-12 col-md-6">
             <figure class="text-center">
-              <div class="image-placeholder">
-                [Placeholder image — control / speed distributions]
-              </div>
+              <embed
+                src="assets/speed_vs_curvature.pdf"
+                type="application/pdf"
+                class="pdf-embed"
+              />
               <figcaption class="mt-2 text-muted">
-                <strong>Figure:</strong> Placeholder.
+                <strong>Figure 6:</strong> Joint distribution of speed and
+                curvature in the training data.
               </figcaption>
             </figure>
           </div>
@@ -277,11 +401,16 @@
         <h2 class="section-title">Model</h2>
         <p class="text-muted"><em>Coming soon.</em></p>
         <figure class="text-center my-4">
-          <div class="image-placeholder">
-            [Placeholder image — architecture diagram]
-          </div>
+          <embed
+            src="assets/Diffusion UNet long.drawio.pdf"
+            type="application/pdf"
+            class="pdf-embed pdf-embed-tall"
+          />
           <figcaption class="mt-2 text-muted">
-            <strong>Figure:</strong> Placeholder for architecture overview.
+            <strong>Figure 7:</strong> Architecture overview. The BEV raster is
+            encoded once by a CNN; the resulting embedding is injected via
+            cross-attention into a lightweight U-Net that iteratively refines
+            the control trajectory through ODE integration.
           </figcaption>
         </figure>
       </div>
@@ -300,14 +429,89 @@
       <div class="container">
         <h2 class="section-title">Results</h2>
         <p class="text-muted"><em>Coming soon.</em></p>
-        <figure class="text-center my-4">
-          <div class="image-placeholder">
-            [Placeholder image — qualitative / quantitative results]
+
+        <div class="row g-4 my-4">
+          <div class="col-12 col-md-6">
+            <figure class="text-center">
+              <img
+                src="assets/inference_time_nfe.png"
+                alt="Inference time vs NFE"
+                style="max-width: 100%; height: auto; border-radius: 6px"
+              />
+              <figcaption class="mt-2 text-muted">
+                <strong>Figure 8:</strong> ODE integration time vs. NFE by
+                solver, and fraction of total inference time spent on ODE
+                integration as NFE increases.
+              </figcaption>
+            </figure>
           </div>
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure:</strong> Placeholder.
-          </figcaption>
-        </figure>
+          <div class="col-12 col-md-6">
+            <figure class="text-center">
+              <embed
+                src="assets/inference_time_vs_nfe.pdf"
+                type="application/pdf"
+                class="pdf-embed"
+              />
+              <figcaption class="mt-2 text-muted">
+                <strong>Figure 9:</strong> Detailed inference-time breakdown
+                across different solvers and NFE values.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Video demonstrations grid -->
+        <h3 class="mt-5 mb-3 text-center">Closed-loop video demonstrations</h3>
+        <div class="row g-3 video-grid">
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video1.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 1</div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video2.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 2</div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video3.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 3</div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video4.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 4</div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video5.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 5</div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="video-cell">
+              <video controls muted playsinline preload="metadata">
+                <source src="assets/video6.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="text-muted small text-center mt-1">Video 6</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -379,27 +583,10 @@
               </form>
             </div>
           </div>
-
-          <!-- Map card -->
-          <div class="col-12 col-md-6">
-            <div
-              class="card shadow-sm p-0 h-100 overflow-hidden"
-              style="height: 400px"
-            >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2832.6990878358865!2d10.302635776800669!3d44.76655127971507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47806b64dbfb372f%3A0x7ac5c6e147ae325e!2sVisLab%20S.r.l.!5e0!3m2!1sit!2sit!4v1778681056193!5m2!1sit!2sit"
-                width="100%"
-                height="100%"
-                style="border: 0"
-                allowfullscreen=""
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-          </div>
         </div>
       </div>
     </section>
-    
+
     <script>
       function sendEmail() {
         const sender = document.getElementById("sender").value;
