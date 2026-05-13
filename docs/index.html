@@ -57,31 +57,13 @@
         opacity: 1;
       }
 
-      .image-placeholder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #e9ecef;
-        border: 2px dashed #adb5bd;
-        color: #6c757d;
-        font-family: Arial, sans-serif;
-        font-size: 0.95rem;
-        text-align: center;
-        min-height: 220px;
-        width: 100%;
-        border-radius: 6px;
-      }
-
-      .pdf-embed {
-        width: 100%;
-        height: 520px;
+      .figure-svg {
+        max-width: 100%;
+        height: auto;
+        background: #fff;
         border: 1px solid #dee2e6;
         border-radius: 6px;
-        background: #fff;
-      }
-
-      .pdf-embed-tall {
-        height: 700px;
+        padding: 8px;
       }
 
       .bev-grid img {
@@ -108,6 +90,32 @@
         overflow: hidden;
         border: 1px solid #dee2e6;
       }
+
+      .stat-card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        height: 100%;
+      }
+
+      .stat-card .stat-value {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #212529;
+      }
+
+      .stat-card .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+      }
+
+      details.abstract-details > summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+      }
     </style>
   </head>
   <body>
@@ -130,34 +138,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link" href="#abstract">Abstract</a>
+              <a class="nav-link" href="#overview">Overview</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#introduction">Introduction</a>
+              <a class="nav-link" href="#data">Simulator &amp; Dataset</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#related-work">Related Work</a>
+              <a class="nav-link" href="#method">Method</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#simulation">Simulation Environment</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#dataset">Dataset</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#model">Model</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#evaluation">Closed-Loop Evaluation</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#results">Results</a>
+              <a class="nav-link" href="#results">Closed-Loop Results</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#discussion">Discussion</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#conclusion">Conclusion</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#contacts">Contacts</a>
@@ -174,6 +167,29 @@
           Learning Direct Control Policies with Flow Matching for Autonomous
           Driving
         </h1>
+
+        <div
+          class="my-4 d-flex justify-content-center align-items-center gap-4 flex-wrap"
+        >
+          <img
+            src="assets/UNIPR_CENTRATO_2RIGHE_POS_CMYK.png"
+            alt="Università di Parma Logo"
+            class="grayscale-logo"
+          />
+          <img
+            src="assets/vislab_logo.png"
+            alt="VisLab Logo"
+            class="grayscale-logo"
+            style="height: 40px"
+          />
+          <img
+            src="assets/amba_logo_2.png"
+            alt="Ambarella Logo"
+            class="grayscale-logo"
+            style="height: 50px"
+          />
+        </div>
+
         <p class="author-info">
           Ceresini Marcello<sup>*&dagger;</sup><br />
           Lorenzo Cipelli<sup>&dagger;</sup>, Federico Pirazzoli<sup
@@ -196,36 +212,14 @@
                 alt="IEEE ITSC 2026 Logo"
                 style="height: 28px; margin-left: 8px; vertical-align: middle"
               />
+              <img
+                src="assets/cropped-itss.png"
+                alt="IEEE ITSS Logo"
+                style="height: 28px; margin-left: 4px; vertical-align: middle"
+              />
             </strong>
           </small>
         </p>
-
-        <div
-          class="mt-4 d-flex justify-content-center align-items-center gap-4 flex-wrap"
-        >
-          <img
-            src="assets/UNIPR_CENTRATO_2RIGHE_POS_CMYK.png"
-            alt="Università di Parma Logo"
-            class="grayscale-logo"
-          />
-          <img
-            src="assets/vislab_logo.png"
-            alt="VisLab Logo"
-            class="grayscale-logo"
-            style="height: 40px"
-          />
-          <img
-            src="assets/amba_logo_2.png"
-            alt="Ambarella Logo"
-            class="grayscale-logo"
-            style="height: 50px"
-          />
-          <img
-            src="assets/cropped-itss.png"
-            alt="IEEE ITSS Logo"
-            class="grayscale-logo"
-          />
-        </div>
       </div>
     </header>
 
@@ -238,71 +232,95 @@
       </a>
     </div>
 
-    <!-- Abstract -->
-    <section id="abstract">
+    <!-- Overview -->
+    <section id="overview">
       <div class="container">
-        <h2 class="section-title">Abstract</h2>
+        <h2 class="section-title">Overview</h2>
         <p>
-          We present a flow-matching planner for autonomous driving that
-          directly outputs actionable control trajectories defined by
-          acceleration and curvature profiles. The model is conditioned on a
-          bird's-eye-view (BEV) raster of the surrounding scene and generates
-          control sequences in a small number of Ordinary Differential Equations
-          (ODE) integration steps, enabling low-latency inference suitable for
-          real-time closed-loop re-planning. We train exclusively on urban
-          scenarios (real urban city streets, intersections and roundabouts of
-          the city of Parma, Italy) collected from a 2D traffic simulator with
-          reactive agents, and evaluate in closed-loop on both in-distribution
-          and markedly out-of-distribution environments, including multi-lane
-          highways and unseen urban scenarios. Our results show that the model
-          generalizes reliably to these unseen conditions, maintaining stable
-          closed-loop control and successfully completing scenarios that differ
-          substantially from the training distribution. We attribute this to the
-          BEV representation, which provides a geometry-centric view of the
-          scene that is inherently less sensitive to distributional shifts, and
-          to the flow-matching formulation, which learns a smooth vector field
-          that degrades gracefully under distribution shift. We provide
-          extensive qualitative analysis and video demonstrations of the
-          closed-loop behavior.
+          Real-time planning under multi-modal uncertainty is one of the hardest
+          problems in autonomous driving. Classical modular stacks
+          (perception → prediction → planning) are brittle outside the
+          situations they were hand-engineered for, while modern
+          diffusion-based planners produce rich, multi-modal trajectories at the
+          cost of many denoising steps — too slow for safety-critical
+          closed-loop replanning.
         </p>
-        <figure class="text-center my-4">
-          <embed
-            src="assets/Diffusion UNet long.drawio.pdf"
-            type="application/pdf"
-            class="pdf-embed pdf-embed-tall"
-          />
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure 1:</strong> Overview of the BEV-conditioned
-            flow-matching architecture. The BEV raster is encoded once by a CNN,
-            and the resulting embedding is injected via cross-attention into a
-            lightweight U-Net that iteratively refines the control trajectory
-            through ODE integration.
-          </figcaption>
-        </figure>
+        <p>
+          We take a different route: a
+          <strong>conditional flow-matching planner</strong> that directly
+          outputs actionable control sequences (acceleration and curvature)
+          from a bird's-eye-view (BEV) raster of the scene. By parameterising a
+          smooth ODE vector field, the model reaches diffusion-level quality in
+          a handful of integration steps, comfortably within a real-time budget
+          on a single GPU.
+        </p>
+        <p>
+          The central question we ask is about <em>generalisation</em>: can a
+          generative planner trained on a narrow distribution still drive well
+          on situations it has never seen? To find out, we train the model
+          <strong
+            >exclusively on urban streets, intersections and roundabouts of the
+            city of Parma, Italy</strong
+          >, and then evaluate it in closed-loop on <em>both</em> held-out urban
+          scenarios and multi-lane highways — geometries, speeds and dynamics
+          that are entirely absent from the training data. The model
+          generalises reliably to these conditions without any fine-tuning, and
+          we credit this to two design choices: the BEV representation, which
+          abstracts the scene into geometry, and the flow-matching formulation,
+          whose smooth vector field degrades gracefully under distribution
+          shift.
+        </p>
+
+        <details class="abstract-details mt-4">
+          <summary>Read the full abstract</summary>
+          <p class="mt-3">
+            We present a flow-matching planner for autonomous driving that
+            directly outputs actionable control trajectories defined by
+            acceleration and curvature profiles. The model is conditioned on a
+            bird's-eye-view (BEV) raster of the surrounding scene and generates
+            control sequences in a small number of Ordinary Differential
+            Equations (ODE) integration steps, enabling low-latency inference
+            suitable for real-time closed-loop re-planning. We train
+            exclusively on urban scenarios (real urban city streets,
+            intersections and roundabouts of the city of Parma, Italy)
+            collected from a 2D traffic simulator with reactive agents, and
+            evaluate in closed-loop on both in-distribution and markedly
+            out-of-distribution environments, including multi-lane highways
+            and unseen urban scenarios. Our results show that the model
+            generalizes reliably to these unseen conditions, maintaining
+            stable closed-loop control and successfully completing scenarios
+            that differ substantially from the training distribution. We
+            attribute this to the BEV representation, which provides a
+            geometry-centric view of the scene that is inherently less
+            sensitive to distributional shifts, and to the flow-matching
+            formulation, which learns a smooth vector field that degrades
+            gracefully under distribution shift. We provide extensive
+            qualitative analysis and video demonstrations of the closed-loop
+            behavior.
+          </p>
+        </details>
       </div>
     </section>
 
-    <!-- Introduction -->
-    <section id="introduction" class="bg-light">
+    <!-- Simulator & Dataset -->
+    <section id="data" class="bg-light">
       <div class="container">
-        <h2 class="section-title">Introduction</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
-      </div>
-    </section>
+        <h2 class="section-title">Simulator &amp; Dataset</h2>
 
-    <!-- Related Work -->
-    <section id="related-work">
-      <div class="container">
-        <h2 class="section-title">Related Work</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
-      </div>
-    </section>
+        <p>
+          All training and evaluation is carried out in an in-house 2D traffic
+          simulator that operates at object level on an HD map of the city of
+          Parma, derived from OpenStreetMap and manually refined to encode
+          lane geometry and connectivity, drivable area boundaries, speed
+          limits, stop and yield lines, and traffic-light positions. From this
+          map we crop <strong>50 distinct scenarios</strong>: 40 in-distribution
+          urban configurations (single- and dual-lane streets, T- and
+          four-way intersections, roundabouts) and 10 reserved for
+          out-of-distribution evaluation (highway segments and held-out urban
+          configurations in geographically disjoint map regions, to avoid any
+          leakage between train and test).
+        </p>
 
-    <!-- Simulation Environment -->
-    <section id="simulation" class="bg-light">
-      <div class="container">
-        <h2 class="section-title">Simulation Environment</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
         <figure class="text-center my-4">
           <img
             src="assets/MAP.png"
@@ -310,33 +328,71 @@
             style="max-width: 100%; height: auto; border-radius: 6px"
           />
           <figcaption class="mt-2 text-muted">
-            <strong>Figure 2:</strong> Satellite view of Parma with scenario
-            crop regions. Red areas denote in-distribution training scenarios
-            (urban streets, roundabouts, intersections), while blue areas denote
+            <strong>Figure 1:</strong> Satellite view of Parma with scenario
+            crop regions. Red areas are in-distribution training scenarios
+            (urban streets, roundabouts, intersections); blue areas are
             out-of-distribution evaluation scenarios (highway segments and
             held-out urban configurations).
           </figcaption>
         </figure>
-        <figure class="text-center my-4">
-          <img
-            src="assets/lexus.png"
-            alt="Lexus RX 350h test vehicle"
-            style="max-width: 80%; height: auto; border-radius: 6px"
-          />
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure 3:</strong> Lexus RX 350h, the autonomous vehicle
-            used for real-world testing. The vehicle is equipped with a variety
-            of sensors, including cameras, radars, and GPS.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <!-- Dataset -->
-    <section id="dataset">
-      <div class="container">
-        <h2 class="section-title">Dataset</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
+        <p>
+          The simulator supports heterogeneous reactive traffic: vehicles
+          driven by an Intelligent Driver Model for longitudinal control and a
+          Pure Pursuit controller for lateral tracking — each parameterised
+          with a configurable aggressiveness profile — alongside pedestrians,
+          cyclists, slow-moving vehicle queues, and static obstacles. Crucially,
+          in closed-loop evaluation all non-ego agents re-plan at every
+          timestep in response to the ego's actual trajectory: collisions are
+          emergent, not scripted.
+        </p>
+
+        <h4 class="mt-5 mb-3">Dataset at a glance</h4>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value">2.5M</div>
+              <div class="stat-label">training frames</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value">~35 h</div>
+              <div class="stat-label">simulated driving @ 20 Hz</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value">62.3% / 37.7%</div>
+              <div class="stat-label">urban vs roundabouts</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card">
+              <div class="stat-value">6.36 ± 3.71 m/s</div>
+              <div class="stat-label">mean ego speed</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-muted">
+          Only successful ego episodes are kept, and frames are actively
+          curated for diversity by binning the acceleration–curvature space and
+          oversampling under-represented regions. The end result is a dataset
+          that is dense in informative driving situations rather than dominated
+          by trivial straight-line cruising.
+        </p>
+
+        <h4 class="mt-5 mb-3">BEV representation</h4>
+        <p>
+          Each frame is rasterised into a four-channel
+          <strong>192 × 192 m</strong> BEV at <strong>0.25 m / pixel</strong>,
+          centred on the ego vehicle. Pixel intensities carry semantic
+          information: non-ego agents are rendered with brightness proportional
+          to their speed, drivable area encodes the local speed limit, the
+          route channel carries the ego's current speed, and a regulations
+          channel marks stop lines, yield lines and traffic lights with
+          distinct values.
+        </p>
 
         <figure class="text-center my-4">
           <div class="row g-3 bev-grid">
@@ -358,110 +414,296 @@
             </div>
           </div>
           <figcaption class="mt-3 text-muted">
-            <strong>Figure 4:</strong> Visualization of the four BEV channels:
-            (a) obstacles, (b) drivable area, (c) ego route, and (d)
-            regulations.
+            <strong>Figure 2:</strong> The four BEV channels fed to the model:
+            (a) obstacles, (b) drivable area, (c) ego route, (d) regulations.
           </figcaption>
         </figure>
 
-        <div class="row g-4 my-4">
-          <div class="col-12 col-md-6">
-            <figure class="text-center">
-              <embed
-                src="assets/dataset_histograms.pdf"
-                type="application/pdf"
-                class="pdf-embed"
-              />
-              <figcaption class="mt-2 text-muted">
-                <strong>Figure 5:</strong> Distribution of ego-agent
-                acceleration, curvature, and speed in the training set.
-              </figcaption>
-            </figure>
-          </div>
-          <div class="col-12 col-md-6">
-            <figure class="text-center">
-              <embed
-                src="assets/speed_vs_curvature.pdf"
-                type="application/pdf"
-                class="pdf-embed"
-              />
-              <figcaption class="mt-2 text-muted">
-                <strong>Figure 6:</strong> Joint distribution of speed and
-                curvature in the training data.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
+        <p>
+          During training we randomly perturb the poses and speeds of non-ego
+          agents in the BEV raster, mimicking the kind of imperfect perception
+          a real-world stack would deliver and encouraging the planner to be
+          robust to small inaccuracies.
+        </p>
 
-    <!-- Model -->
-    <section id="model" class="bg-light">
-      <div class="container">
-        <h2 class="section-title">Model</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
-        <figure class="text-center my-4">
-          <embed
-            src="assets/Diffusion UNet long.drawio.pdf"
-            type="application/pdf"
-            class="pdf-embed pdf-embed-tall"
-          />
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure 7:</strong> Architecture overview. The BEV raster is
-            encoded once by a CNN; the resulting embedding is injected via
-            cross-attention into a lightweight U-Net that iteratively refines
-            the control trajectory through ODE integration.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Closed-Loop Evaluation -->
-    <section id="evaluation">
-      <div class="container">
-        <h2 class="section-title">Closed-Loop Evaluation</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
-      </div>
-    </section>
-
-    <!-- Results -->
-    <section id="results" class="bg-light">
-      <div class="container">
-        <h2 class="section-title">Results</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
+        <h4 class="mt-5 mb-3">Control supervision</h4>
+        <p>
+          The supervision signal is a sequence of
+          <strong>64 future controls at 20 Hz</strong> (a 3.2 s horizon), each
+          a pair (acceleration, curvature) with
+          <em>a</em> ∈ [−3, 2] m/s<sup>2</sup> and <em>κ</em> ∈
+          [−0.2, 0.2] m<sup>−1</sup>. Both are normalised before being fed to
+          the model.
+        </p>
 
         <div class="row g-4 my-4">
           <div class="col-12 col-md-6">
             <figure class="text-center">
               <img
-                src="assets/inference_time_nfe.png"
-                alt="Inference time vs NFE"
-                style="max-width: 100%; height: auto; border-radius: 6px"
+                src="assets/dataset_histograms.svg"
+                alt="Distribution of ego-agent acceleration, curvature and speed"
+                class="figure-svg"
               />
               <figcaption class="mt-2 text-muted">
-                <strong>Figure 8:</strong> ODE integration time vs. NFE by
-                solver, and fraction of total inference time spent on ODE
-                integration as NFE increases.
+                <strong>Figure 3:</strong> Distribution of ego-agent
+                acceleration, curvature and speed in the training set.
               </figcaption>
             </figure>
           </div>
           <div class="col-12 col-md-6">
             <figure class="text-center">
-              <embed
-                src="assets/inference_time_vs_nfe.pdf"
-                type="application/pdf"
-                class="pdf-embed"
+              <img
+                src="assets/speed_vs_curvature.svg"
+                alt="Joint distribution of speed and curvature"
+                class="figure-svg"
               />
               <figcaption class="mt-2 text-muted">
-                <strong>Figure 9:</strong> Detailed inference-time breakdown
-                across different solvers and NFE values.
+                <strong>Figure 4:</strong> Joint distribution of speed and
+                curvature in the training data.
               </figcaption>
             </figure>
           </div>
         </div>
 
+        <figure class="text-center my-4">
+          <img
+            src="assets/lexus.png"
+            alt="Lexus RX 350h test vehicle"
+            style="max-width: 70%; height: auto; border-radius: 6px"
+          />
+          <figcaption class="mt-2 text-muted">
+            <strong>Figure 5:</strong> Lexus RX 350h, the autonomous vehicle
+            used for real-world testing. The ego dynamics in the simulator are
+            modelled after this car to ease subsequent hardware deployment.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section id="method">
+      <div class="container">
+        <h2 class="section-title">Method</h2>
+
+        <p>
+          Our architecture is built around one hard constraint: real-time
+          closed-loop replanning at 20 Hz. We split the workload into a
+          <strong>heavy one-time scene encoder</strong> and a
+          <strong>lightweight iterative generator</strong>, so the expensive
+          part of the computation runs once per planning cycle and the cheap
+          part runs once per ODE integration step.
+        </p>
+
+        <h4 class="mt-4 mb-3">Conditional flow matching</h4>
+        <p>
+          Flow matching learns a vector field <em>u<sub>t</sub></em> that
+          transports a simple prior <em>p</em><sub>init</sub> into the data
+          distribution <em>p</em><sub>data</sub> via an ODE. Following the
+          rectified-flow recipe, we use the linear interpolation
+          <em>x<sub>t</sub></em> = <em>t z</em> + (1 − <em>t</em>) ε with
+          <em>z</em> ∼ <em>p</em><sub>data</sub> and ε ∼ 𝒩(0, I), so the
+          regression target <em>z − ε</em> is independent of <em>t</em> and
+          interpolation trajectories are straight lines between noise and
+          data. This is what makes a handful of Euler steps already sufficient
+          for high-quality sampling. At inference we start deterministically
+          from <em>X</em><sub>0</sub> = 0 so that, given a BEV, the model
+          produces a reproducible control sequence.
+        </p>
+
+        <h4 class="mt-4 mb-3">Architecture</h4>
+        <p>
+          A CNN encodes the four-channel BEV raster into a compact spatial
+          embedding <em>c</em>. This embedding is computed
+          <strong>once per planning cycle</strong> and reused across every ODE
+          integration step. A lightweight U-Net then parameterises the vector
+          field <em>u<sub>t</sub></em>(· | <em>c</em>): it ingests the current
+          noisy control sequence and the interpolation time <em>t</em>, and is
+          conditioned on <em>c</em> via cross-attention at the U-Net's skip
+          connections and mid-block. The full model has about
+          <strong>15M parameters</strong>, of which ~85% live inside the BEV
+          CNN — the part we only run once.
+        </p>
+
+        <figure class="text-center my-4">
+          <img
+            src="assets/Diffusion UNet long.drawio.svg"
+            alt="BEV-conditioned flow-matching architecture"
+            class="figure-svg"
+          />
+          <figcaption class="mt-2 text-muted">
+            <strong>Figure 6:</strong> Architecture overview. The BEV raster is
+            encoded once by a CNN; the resulting embedding is injected via
+            cross-attention into a lightweight U-Net that iteratively refines
+            the control trajectory through ODE integration.
+          </figcaption>
+        </figure>
+
+        <h4 class="mt-4 mb-3">Training</h4>
+        <p>
+          We train both the BEV encoder and the U-Net jointly, end-to-end,
+          from scratch, using the standard conditional flow-matching loss with
+          AdamW (β<sub>1</sub> = 0.9, β<sub>2</sub> = 0.999, weight decay
+          0.1), peak learning rate 5 × 10<sup>−4</sup>, linear warmup over the
+          first 5% of steps and cosine annealing afterwards. Training runs for
+          <strong>300k steps</strong> at batch size 32 and takes
+          <strong>~3 days on a single NVIDIA RTX A6000</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Closed-Loop Results -->
+    <section id="results" class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Closed-Loop Results</h2>
+
+        <p>
+          Every 50 ms the evaluation loop renders a fresh BEV from the current
+          ego state and the surrounding scene, integrates the learned ODE to
+          produce 64 future controls, and applies
+          <em>only the first</em> (<em>a<sub>1</sub></em>, <em>κ<sub>1</sub></em
+          >) through the dynamic model. All non-ego agents respond reactively
+          to the trajectory the ego actually drives. We evaluate in two
+          regimes — <strong>in-distribution</strong> (urban / intersections /
+          roundabouts) and <strong>out-of-distribution</strong> (highways and
+          held-out urban scenarios) — over 400 ID and 100 OOD episodes with
+          fixed initial conditions.
+        </p>
+
+        <h4 class="mt-4 mb-3">Metrics</h4>
+        <ul>
+          <li>
+            <strong>Collision Rate (CR) ↓</strong> — fraction of episodes with
+            any collision.
+          </li>
+          <li>
+            <strong>Drivable Area Compliance (DAC) ↑</strong> — fraction of
+            episodes where the ego never leaves the drivable surface.
+          </li>
+          <li>
+            <strong>Route Progress (RP) ↑</strong> — average fraction of the
+            assigned route completed.
+          </li>
+          <li>
+            <strong>Predicted-sequence jerk (J<sub>seq</sub>) ↓</strong> —
+            smoothness of the <em>planned</em> control profile.
+          </li>
+          <li>
+            <strong>Executed jerk (J<sub>exec</sub>) ↓</strong> — smoothness of
+            the actually <em>driven</em> trajectory, capturing
+            re-planning-to-re-planning inconsistencies.
+          </li>
+        </ul>
+
+        <h4 class="mt-5 mb-3">Headline numbers</h4>
+        <div class="table-responsive my-3">
+          <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th rowspan="2" class="align-middle">Metric</th>
+                <th colspan="2">NFE = 1</th>
+                <th colspan="2">NFE = 10</th>
+              </tr>
+              <tr>
+                <th>ID</th>
+                <th>OOD</th>
+                <th>ID</th>
+                <th>OOD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CR (%) ↓</td>
+                <td>9.25</td>
+                <td>7.00</td>
+                <td>3.75</td>
+                <td>2.75</td>
+              </tr>
+              <tr>
+                <td>DAC (%) ↑</td>
+                <td>82.00</td>
+                <td>96.00</td>
+                <td>93.75</td>
+                <td>98.00</td>
+              </tr>
+              <tr>
+                <td>RP (%) ↑</td>
+                <td>92.37</td>
+                <td>93.51</td>
+                <td>98.12</td>
+                <td>98.32</td>
+              </tr>
+              <tr>
+                <td>J<sub>seq</sub> (m/s<sup>3</sup>) ↓</td>
+                <td>0.12</td>
+                <td>0.09</td>
+                <td>0.07</td>
+                <td>0.06</td>
+              </tr>
+              <tr>
+                <td>J<sub>exec</sub> (m/s<sup>3</sup>) ↓</td>
+                <td>2.13</td>
+                <td>1.65</td>
+                <td>1.32</td>
+                <td>1.19</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          With 10 ODE integration steps the planner is essentially safe and
+          accurate everywhere: collisions are rare, drivable-area compliance is
+          high, and the ego completes nearly the full route on average.
+          Strikingly, <strong>OOD performance is on par with — and on several
+          metrics slightly better than — in-distribution performance</strong>,
+          even though the model has never seen highways at training time.
+          Highways simply offer fewer hard decision points (no merges, no tight
+          turns, no intersection negotiation) and a lower density of close-range
+          interactions.
+        </p>
+        <p>
+          The one place the numbers reveal a real weakness is the gap between
+          <em>J<sub>seq</sub></em> and <em>J<sub>exec</sub></em>: planned
+          control profiles are extremely smooth, but the
+          <em>executed</em> trajectory is jerkier, which means the model is
+          somewhat sensitive to small frame-to-frame changes in the BEV. Adding
+          temporal context (a stack of past BEV rasters) is a natural next
+          step.
+        </p>
+
+        <h4 class="mt-5 mb-3">Solver and latency</h4>
+        <p>
+          We benchmarked Euler, midpoint and RK4 solvers across a wide range of
+          NFE values and observed no meaningful difference in closed-loop
+          behaviour between Euler and higher-order alternatives, so we adopt
+          Euler for its simplicity. At
+          <strong>NFE = 10 the full forward pass takes ~25 ms</strong> on an
+          NVIDIA RTX A6000 — comfortably inside the 50 ms budget required to
+          re-plan at 20 Hz.
+        </p>
+
+        <figure class="text-center my-4">
+          <img
+            src="assets/inference_time_vs_nfe.svg"
+            alt="Inference time vs NFE"
+            class="figure-svg"
+            style="max-width: 80%"
+          />
+          <figcaption class="mt-2 text-muted">
+            <strong>Figure 7:</strong> ODE integration time vs. NFE by solver,
+            and fraction of total inference time spent on ODE integration as
+            NFE increases.
+          </figcaption>
+        </figure>
+
         <!-- Video demonstrations grid -->
-        <h3 class="mt-5 mb-3 text-center">Closed-loop video demonstrations</h3>
+        <h4 class="mt-5 mb-3 text-center">
+          Closed-loop video demonstrations
+        </h4>
+        <p class="text-muted text-center mb-4">
+          A selection of in-distribution and out-of-distribution episodes
+          driven by the model in closed-loop.
+        </p>
         <div class="row g-3 video-grid">
           <div class="col-12 col-md-4">
             <div class="video-cell">
@@ -518,21 +760,64 @@
     <!-- Discussion -->
     <section id="discussion">
       <div class="container">
-        <h2 class="section-title">Discussion and Limitations</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
-      </div>
-    </section>
+        <h2 class="section-title">Discussion</h2>
 
-    <!-- Conclusion -->
-    <section id="conclusion" class="bg-light">
-      <div class="container">
-        <h2 class="section-title">Conclusion</h2>
-        <p class="text-muted"><em>Coming soon.</em></p>
+        <h4 class="mb-3">Why does it generalise?</h4>
+        <p>
+          Two design choices, we believe, do most of the work. The
+          <strong>BEV representation</strong> strips away scenario-specific
+          visual details and presents the model with a structured,
+          geometry-centric view of the scene; spatial relationships such as
+          "slow down near obstacles" or "stay inside the drivable area" are
+          encoded in a way that transfers naturally from urban streets to
+          highways. The <strong>flow-matching objective</strong>, in turn,
+          shapes a smooth vector field over control sequences, and smooth
+          fields tend to <em>degrade</em> gracefully under distribution shift
+          rather than fail catastrophically.
+        </p>
+
+        <h4 class="mt-4 mb-3">Where it still breaks</h4>
+        <p>
+          The dominant failure mode in both ID and OOD episodes is
+          <em>aggressive non-ego behaviour</em>: agents that spawn right behind
+          the ego with a large speed differential and don't brake hard enough,
+          or that cut in during merges and turns with an insufficient gap.
+          Because our planner is purely frame-based — it sees a single BEV
+          snapshot with no temporal history — it cannot anticipate these
+          manoeuvres far enough in advance to react in time. A second, smaller
+          weakness is sharp-turn handling: the curvature distribution in our
+          training data has a thin tail, so the model tends to cut corners
+          slightly and then overshoot in tight maneuvers.
+        </p>
+
+        <h4 class="mt-4 mb-3">What's next</h4>
+        <p>
+          The most natural extension is adding
+          <strong>temporal context</strong>: feeding a short stack of past BEV
+          rasters should help the model infer agent intent and close the
+          <em>J<sub>seq</sub></em> – <em>J<sub>exec</sub></em> gap. Other
+          promising directions include a more defensive deterministic planner
+          for data collection (so the model sees demonstrations of how to
+          handle near-misses), sim-to-real validation on the Lexus testing
+          platform, and integration into established public benchmarks for
+          direct head-to-head comparison with other planners.
+        </p>
+
+        <h4 class="mt-4 mb-3">Conclusion</h4>
+        <p>
+          A conditional flow-matching planner conditioned on a BEV raster can
+          produce smooth, real-time control trajectories for autonomous
+          driving — and, perhaps surprisingly, it generalises well beyond the
+          narrow distribution it was trained on. We hope the recipe and the
+          accompanying release of training data, scenarios and the HD map will
+          make it easier for the community to investigate generalisation in
+          learned planners.
+        </p>
       </div>
     </section>
 
     <!-- Contacts -->
-    <section id="contacts">
+    <section id="contacts" class="bg-light">
       <div class="container">
         <h2 class="section-title mb-4">Contacts</h2>
         <div class="row g-4 justify-content-center">
