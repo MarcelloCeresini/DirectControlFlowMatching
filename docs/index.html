@@ -77,7 +77,7 @@
       .video-grid video {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         background: #000;
         border-radius: 6px;
       }
@@ -436,22 +436,21 @@
           the model.
         </p>
 
-        <div class="row g-4 my-4">
+        <figure class="text-center my-4">
+          <img
+            src="assets/dataset_histograms.svg"
+            alt="Distribution of ego-agent acceleration, curvature and speed"
+            class="figure-svg"
+          />
+          <figcaption class="mt-2 text-muted">
+            <strong>Figure 3:</strong> Distribution of ego-agent acceleration,
+            curvature and speed in the training set.
+          </figcaption>
+        </figure>
+
+        <div class="row g-4 my-4 align-items-center">
           <div class="col-12 col-md-6">
-            <figure class="text-center">
-              <img
-                src="assets/dataset_histograms.svg"
-                alt="Distribution of ego-agent acceleration, curvature and speed"
-                class="figure-svg"
-              />
-              <figcaption class="mt-2 text-muted">
-                <strong>Figure 3:</strong> Distribution of ego-agent
-                acceleration, curvature and speed in the training set.
-              </figcaption>
-            </figure>
-          </div>
-          <div class="col-12 col-md-6">
-            <figure class="text-center">
+            <figure class="text-center mb-0">
               <img
                 src="assets/speed_vs_curvature.svg"
                 alt="Joint distribution of speed and curvature"
@@ -463,20 +462,22 @@
               </figcaption>
             </figure>
           </div>
+          <div class="col-12 col-md-6">
+            <figure class="text-center mb-0">
+              <img
+                src="assets/lexus.png"
+                alt="Lexus RX 350h test vehicle"
+                style="max-width: 100%; height: auto; border-radius: 6px"
+              />
+              <figcaption class="mt-2 text-muted">
+                <strong>Figure 5:</strong> Lexus RX 350h, the autonomous
+                vehicle used for real-world testing. The ego dynamics in the
+                simulator are modelled after this car to ease subsequent
+                hardware deployment.
+              </figcaption>
+            </figure>
+          </div>
         </div>
-
-        <figure class="text-center my-4">
-          <img
-            src="assets/lexus.png"
-            alt="Lexus RX 350h test vehicle"
-            style="max-width: 70%; height: auto; border-radius: 6px"
-          />
-          <figcaption class="mt-2 text-muted">
-            <strong>Figure 5:</strong> Lexus RX 350h, the autonomous vehicle
-            used for real-world testing. The ego dynamics in the simulator are
-            modelled after this car to ease subsequent hardware deployment.
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -708,50 +709,80 @@
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video1.mp4" type="video/mp4" />
+                <source
+                  src="assets/Roundabout merging and navigation.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 1</div>
+            <div class="text-muted small text-center mt-1">
+              Roundabout merging and navigation
+            </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video2.mp4" type="video/mp4" />
+                <source
+                  src="assets/Left turn + slow agent following.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 2</div>
+            <div class="text-muted small text-center mt-1">
+              Left turn and slow agent following
+            </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video3.mp4" type="video/mp4" />
+                <source
+                  src="assets/Roundabout merging and breaking maneuver to avoid crash.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 3</div>
+            <div class="text-muted small text-center mt-1">
+              Roundabout merging with emergency braking to avoid a crash
+            </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video4.mp4" type="video/mp4" />
+                <source
+                  src="assets/Out of distribution scenario_ highway.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 4</div>
+            <div class="text-muted small text-center mt-1">
+              Out-of-distribution scenario: highway
+            </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video5.mp4" type="video/mp4" />
+                <source
+                  src="assets/Roundabout + narrow street.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 5</div>
+            <div class="text-muted small text-center mt-1">
+              Roundabout and narrow street
+            </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="video-cell">
               <video controls muted playsinline preload="metadata">
-                <source src="assets/video6.mp4" type="video/mp4" />
+                <source
+                  src="assets/Yielding to an illegal maneuver.mp4"
+                  type="video/mp4"
+                />
               </video>
             </div>
-            <div class="text-muted small text-center mt-1">Video 6</div>
+            <div class="text-muted small text-center mt-1">
+              Yielding to an illegal maneuver
+            </div>
           </div>
         </div>
       </div>
